@@ -1,5 +1,6 @@
 package com.dorsz3000.enchantment_expansion;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -17,11 +18,16 @@ public final class BloodRepairEvents {
 
     @SubscribeEvent
     public static void onDamage(LivingDamageEvent.Post event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
 
         float damage = event.getNewDamage();
+
+        if (damage <= 0.0F) {
+            return;
+        }
 
         repair(player, player.getMainHandItem(), damage, "main");
         repair(player, player.getOffhandItem(), damage, "off");
@@ -39,9 +45,18 @@ public final class BloodRepairEvents {
             float damage,
             String slot
     ) {
+
+        var data = player.getPersistentData();
+
+        String key = "ee_blood_repair_" + slot;
+        String itemKey = key + "_item";
+
         if (stack.isEmpty()
                 || !stack.isDamageableItem()
                 || stack.getItem() instanceof ArmorItem) {
+
+            data.remove(key);
+            data.remove(itemKey);
             return;
         }
 
@@ -52,12 +67,21 @@ public final class BloodRepairEvents {
         );
 
         if (level <= 0) {
+            data.remove(key);
+            data.remove(itemKey);
             return;
         }
 
-        String key = "ee_blood_repair_" + slot;
+        String currentItem = BuiltInRegistries.ITEM
+                .getKey(stack.getItem())
+                .toString();
 
-        double progress = player.getPersistentData().getDouble(key);
+        if (!currentItem.equals(data.getString(itemKey))) {
+            data.putDouble(key, 0.0);
+            data.putString(itemKey, currentItem);
+        }
+
+        double progress = data.getDouble(key);
 
         progress += switch (level) {
             case 1 -> damage / 2.0;
@@ -74,6 +98,6 @@ public final class BloodRepairEvents {
             );
         }
 
-        player.getPersistentData().putDouble(key, progress);
+        data.putDouble(key, progress);
     }
 }
