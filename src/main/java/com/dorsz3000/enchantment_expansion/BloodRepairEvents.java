@@ -2,6 +2,8 @@ package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,30 +23,57 @@ public final class BloodRepairEvents {
 
         float damage = event.getNewDamage();
 
-        repair(player, player.getMainHandItem(), damage);
-        repair(player, player.getOffhandItem(), damage);
-        repair(player, player.getItemBySlot(EquipmentSlot.CHEST), damage);
+        repair(player, player.getMainHandItem(), damage, "main");
+        repair(player, player.getOffhandItem(), damage, "off");
+
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+
+        if (!chest.isEmpty() && chest.is(Items.ELYTRA)) {
+            repair(player, chest, damage, "elytra");
+        }
     }
 
-    private static void repair(ServerPlayer player, ItemStack stack, float damage) {
+    private static void repair(
+            ServerPlayer player,
+            ItemStack stack,
+            float damage,
+            String slot
+    ) {
+        if (stack.isEmpty()
+                || !stack.isDamageableItem()
+                || stack.getItem() instanceof ArmorItem) {
+            return;
+        }
+
         int level = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 stack,
                 EnchantmentKeys.BLOOD_REPAIR
         );
 
-        if (level <= 0 || stack.isEmpty() || !stack.isDamageableItem()) {
+        if (level <= 0) {
             return;
         }
 
-        int amount = switch (level) {
-            case 1 -> (int) (damage / 2.0F);
-            case 2 -> (int) damage;
-            default -> (int) (damage * 2.0F);
+        String key = "ee_blood_repair_" + slot;
+
+        double progress = player.getPersistentData().getDouble(key);
+
+        progress += switch (level) {
+            case 1 -> damage / 2.0;
+            case 2 -> damage;
+            default -> damage * 2.0;
         };
 
-        if (amount > 0) {
-            stack.setDamageValue(Math.max(0, stack.getDamageValue() - amount));
+        int repairAmount = (int) progress;
+        progress -= repairAmount;
+
+        if (repairAmount > 0) {
+            stack.setDamageValue(
+                    Math.max(0, stack.getDamageValue() - repairAmount)
+            );
         }
+
+        player.getPersistentData().putDouble(key, progress);
     }
 }
