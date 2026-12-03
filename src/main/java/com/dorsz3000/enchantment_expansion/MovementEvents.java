@@ -15,9 +15,12 @@ public final class MovementEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+
+        var data = player.getPersistentData();
 
         int doubleJump = EnchantmentUtil.getLevel(
                 player.registryAccess(),
@@ -25,23 +28,43 @@ public final class MovementEvents {
                 EnchantmentKeys.DOUBLE_JUMP
         );
 
-        if (doubleJump > 0) {
-            long lastJump = player.getPersistentData().getLong("ee_last_jump");
+        if (doubleJump <= 0) {
+            data.putBoolean("ee_jump_request", false);
+            data.putBoolean("ee_double_used", false);
+            return;
+        }
 
-            if (player.onGround()) {
-                player.getPersistentData().putLong("ee_last_jump", player.level().getGameTime());
-                player.getPersistentData().putBoolean("ee_double_used", false);
-            } else if (!player.getPersistentData().getBoolean("ee_double_used")
-                    && player.level().getGameTime() - lastJump <= 40
-                    && player.getDeltaMovement().y < -0.05) {
+        long gameTime = player.level().getGameTime();
 
-                if (player.getPersistentData().getBoolean("ee_jump_request")) {
-                    Vec3 motion = player.getDeltaMovement();
-                    player.setDeltaMovement(motion.x, 0.42, motion.z);
-                    player.getPersistentData().putBoolean("ee_double_used", true);
-                    player.getPersistentData().putBoolean("ee_jump_request", false);
-                    player.hurtMarked = true;
-                }
+        if (player.onGround()) {
+            data.putLong("ee_last_jump", gameTime);
+            data.putBoolean("ee_double_used", false);
+            data.putBoolean("ee_jump_request", false);
+            return;
+        }
+
+        if (data.getBoolean("ee_jump_request")) {
+
+            data.putBoolean("ee_jump_request", false);
+
+            long lastJump = data.getLong("ee_last_jump");
+            long elapsed = gameTime - lastJump;
+
+            boolean withinTime = elapsed >= 0 && elapsed <= 40;
+            boolean alreadyUsed = data.getBoolean("ee_double_used");
+
+            if (withinTime && !alreadyUsed) {
+
+                Vec3 motion = player.getDeltaMovement();
+
+                player.setDeltaMovement(
+                        motion.x,
+                        0.52,
+                        motion.z
+                );
+
+                data.putBoolean("ee_double_used", true);
+                player.hurtMarked = true;
             }
         }
     }
