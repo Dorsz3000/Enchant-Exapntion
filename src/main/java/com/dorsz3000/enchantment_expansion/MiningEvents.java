@@ -14,6 +14,11 @@ public final class MiningEvents {
 
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
+
+        if (event.isCanceled()) {
+            return;
+        }
+
         if (!(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
@@ -26,11 +31,13 @@ public final class MiningEvents {
                 EnchantmentKeys.SATIATING_MINING
         );
 
+        String key = "ee_mining_counter";
+
         if (level <= 0) {
+            player.getPersistentData().putInt(key, 0);
             return;
         }
 
-        String key = "ee_mining_counter";
         int counter = player.getPersistentData().getInt(key) + 1;
 
         int interval = switch (level) {
