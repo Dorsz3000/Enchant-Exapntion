@@ -1,0 +1,36 @@
+name: Build Enchantment Expansion
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: gradle --no-daemon build
+
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enchantment-Expansion-Alpha-0.3
+          path: build/libs/*.jar
