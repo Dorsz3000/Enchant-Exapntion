@@ -37,6 +37,8 @@
   "enchantment.enchantment_expansion.dodge.desc": "Gives a 5% chance to dodge damage.",
   "enchantment.enchantment_expansion.withering.desc": "May apply Withering to the target.",
 
+  "effect.enchantment_expansion.obumieranie": "Withering",
+
   "enchantment.enchantment_expansion.rarity.common": "◆ Common",
   "enchantment.enchantment_expansion.rarity.rare": "✦ Rare",
 
