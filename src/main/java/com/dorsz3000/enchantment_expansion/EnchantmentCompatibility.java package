@@ -1,0 +1,32 @@
+package com.dorsz3000.enchantment_expansion;
+
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.Enchantment;
+
+public final class EnchantmentCompatibility {
+
+    private EnchantmentCompatibility() {
+    }
+
+    public static boolean areCompatible(
+            Holder<Enchantment> first,
+            Holder<Enchantment> second
+    ) {
+        if (first.equals(second)) {
+            return true;
+        }
+
+        boolean firstProtective = first.is(EnchantmentKeys.PROTECTIVE_STRIKE);
+        boolean secondProtective = second.is(EnchantmentKeys.PROTECTIVE_STRIKE);
+
+        boolean firstSpeed = first.is(EnchantmentKeys.SPEED_STRIKE);
+        boolean secondSpeed = second.is(EnchantmentKeys.SPEED_STRIKE);
+
+        if ((firstProtective && secondSpeed)
+                || (firstSpeed && secondProtective)) {
+            return false;
+        }
+
+        return true;
+    }
+}
