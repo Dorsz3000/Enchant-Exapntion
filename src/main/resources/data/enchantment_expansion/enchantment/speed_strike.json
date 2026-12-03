@@ -3,6 +3,9 @@
     "translate": "enchantment.enchantment_expansion.speed_strike"
   },
   "supported_items": "#minecraft:enchantable/weapon",
+  "exclusive_set": [
+    "enchantment_expansion:protective_strike"
+  ],
   "weight": 10,
   "max_level": 3,
   "min_cost": {
@@ -14,5 +17,7 @@
     "per_level_above_first": 8
   },
   "anvil_cost": 2,
-  "slots": ["mainhand"]
+  "slots": [
+    "mainhand"
+  ]
 }
