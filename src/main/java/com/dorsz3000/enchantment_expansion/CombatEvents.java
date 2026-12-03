@@ -47,8 +47,9 @@ public final class CombatEvents {
         if (withering > 0
                 && player.getRandom().nextFloat()
                 < (withering == 1 ? 0.15F : 0.25F)) {
+
             target.addEffect(new MobEffectInstance(
-                    MobEffects.WITHER,
+                    ModEffects.OBUMIERANIE,
                     80,
                     withering == 3 ? 1 : 0
             ));
