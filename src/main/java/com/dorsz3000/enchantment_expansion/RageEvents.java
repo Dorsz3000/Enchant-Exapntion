@@ -28,24 +28,10 @@ public final class RageEvents {
             return;
         }
 
-        float threshold = switch (rage) {
-            case 1 -> 0.15F;
-            case 2 -> 0.20F;
-            default -> 0.25F;
-        };
-
         long expiration = player.getPersistentData()
                 .getLong("enchantment_expansion_rage");
 
-        boolean lowHealth = player.getHealth() / player.getMaxHealth() < threshold;
-        boolean active = lowHealth || player.level().getGameTime() < expiration;
-
-        if (lowHealth) {
-            player.getPersistentData().putLong(
-                    "enchantment_expansion_rage",
-                    player.level().getGameTime() + 100
-            );
-        }
+        boolean active = player.level().getGameTime() < expiration;
 
         if (active) {
             event.setNewDamage(event.getNewDamage() * 1.5F);
