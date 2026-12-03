@@ -1,5 +1,7 @@
 package com.dorsz3000.enchantment_expansion;
 
+import java.util.UUID;
+
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -12,6 +14,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 )
 public final class ClientEvents {
 
+    private static UUID trackedPlayer;
+    private static boolean wasGrounded;
+    private static boolean initialized;
+
     private ClientEvents() {
     }
 
@@ -21,23 +27,40 @@ public final class ClientEvents {
         Minecraft minecraft = Minecraft.getInstance();
 
         if (minecraft.player == null || minecraft.level == null) {
+            trackedPlayer = null;
+            initialized = false;
             return;
+        }
+
+        UUID currentPlayer = minecraft.player.getUUID();
+
+        if (!currentPlayer.equals(trackedPlayer)) {
+            trackedPlayer = currentPlayer;
+            wasGrounded = minecraft.player.onGround();
+            initialized = true;
         }
 
         if (KeyBindings.DOUBLE_JUMP != null
                 && KeyBindings.DOUBLE_JUMP.consumeClick()) {
 
-            PacketDistributor.sendToServer(
-                    new AbilityPayload(AbilityPayload.DOUBLE_JUMP)
-            );
+            boolean airborne = !minecraft.player.onGround();
+
+            if (initialized && airborne && !wasGrounded) {
+                PacketDistributor.sendToServer(
+                        new AbilityPayload(AbilityPayload.DOUBLE_JUMP)
+                );
+            }
         }
 
         if (KeyBindings.BOOSTER != null
-                && KeyBindings.BOOSTER.consumeClick()) {
+                && KeyBindings.BOOSTER.consumeClick()
+                && minecraft.player.isFallFlying()) {
 
             PacketDistributor.sendToServer(
                     new AbilityPayload(AbilityPayload.BOOSTER)
             );
         }
+
+        wasGrounded = minecraft.player.onGround();
     }
 }
