@@ -1,8 +1,8 @@
 package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -20,16 +20,18 @@ public final class PlayerCombatEvents {
             return;
         }
 
+        if (event.getAmount() <= 0.0F
+                || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+
         int dodge = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.LEGS),
                 EnchantmentKeys.DODGE
         );
 
-        if (dodge > 0
-                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                && player.getRandom().nextFloat() < 0.05F) {
-
+        if (dodge > 0 && player.getRandom().nextFloat() < 0.05F) {
             event.setCanceled(true);
         }
     }
