@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LightStepCollisionMixin",
-    "TurtleEggLightStepMixin"
+    "TurtleEggLightStepMixin",
+    "CobwebLightStepMixin",
+    "LightStepFallDamageMixin"
   ],
   "client": [],
   "injectors": {
