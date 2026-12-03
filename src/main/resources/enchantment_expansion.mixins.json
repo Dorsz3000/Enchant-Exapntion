@@ -1,9 +1,12 @@
 {
-  "required": false,
+  "required": true,
   "minVersion": "0.8",
   "package": "com.dorsz3000.enchantment_expansion.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "LightStepCollisionMixin",
+    "TurtleEggLightStepMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
