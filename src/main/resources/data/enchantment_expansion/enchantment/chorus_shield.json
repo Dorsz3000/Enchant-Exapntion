@@ -2,9 +2,7 @@
   "description": {
     "translate": "enchantment.enchantment_expansion.chorus_shield"
   },
-  "supported_items": [
-    "minecraft:shield"
-  ],
+  "supported_items": "minecraft:shield",
   "weight": 10,
   "max_level": 2,
   "min_cost": {
