@@ -10,12 +10,11 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-@Mod.EventBusSubscriber(
+@EventBusSubscriber(
         modid = EnchantmentExpansion.MOD_ID,
-        bus = Mod.EventBusSubscriber.Bus.GAME,
         value = Dist.CLIENT
 )
 public final class EnchantmentTooltipEvents {
@@ -45,17 +44,11 @@ public final class EnchantmentTooltipEvents {
 
             String name = key.location().getPath();
 
-            String descriptionKey =
-                    "enchantment." + EnchantmentExpansion.MOD_ID
-                            + "." + name + ".desc";
-
-            String rarityKey =
-                    "enchantment." + EnchantmentExpansion.MOD_ID
-                            + ".rarity.";
-
             event.getToolTip().add(
-                    Component.translatable(descriptionKey)
-                            .withStyle(ChatFormatting.GRAY)
+                    Component.translatable(
+                            "enchantment." + EnchantmentExpansion.MOD_ID
+                                    + "." + name + ".desc"
+                    ).withStyle(ChatFormatting.GRAY)
             );
 
             boolean rare = switch (name) {
@@ -71,7 +64,8 @@ public final class EnchantmentTooltipEvents {
 
             event.getToolTip().add(
                     Component.translatable(
-                            rarityKey + (rare ? "rare" : "common")
+                            "enchantment." + EnchantmentExpansion.MOD_ID
+                                    + ".rarity." + (rare ? "rare" : "common")
                     ).withStyle(ChatFormatting.DARK_BLUE)
             );
         }
