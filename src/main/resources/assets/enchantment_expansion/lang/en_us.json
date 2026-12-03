@@ -33,7 +33,7 @@
   "enchantment.enchantment_expansion.speed_strike.desc": "Killing a mob grants Speed II.",
   "enchantment.enchantment_expansion.blood_repair.desc": "Damage received repairs selected equipment.",
   "enchantment.enchantment_expansion.soft_collision.desc": "Reduces Elytra collision damage.",
-  "enchantment.enchantment_expansion.booster.desc": "Allows accelerating during Elytra flight.",
+  "enchantment.enchantment_expansion.booster.desc": "Activate while flying with Elytra to launch a rocket with flight power 1, 2, or 3. Cooldown: 60 seconds.",
   "enchantment.enchantment_expansion.dodge.desc": "Gives a 5% chance to dodge damage.",
   "enchantment.enchantment_expansion.withering.desc": "May apply Withering to the target.",
 
