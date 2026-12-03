@@ -14,5 +14,7 @@
     "per_level_above_first": 10
   },
   "anvil_cost": 4,
-  "slots": ["mainhand"]
+  "slots": [
+    "mainhand"
+  ]
 }
