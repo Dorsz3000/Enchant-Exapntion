@@ -17,7 +17,8 @@ public final class CombatEvents {
 
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) {
+
+        if (!(event.getSource().getDirectEntity() instanceof ServerPlayer player)) {
             return;
         }
 
@@ -31,6 +32,7 @@ public final class CombatEvents {
 
         if (poisoning > 0
                 && !target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) {
+
             target.addEffect(new MobEffectInstance(
                     MobEffects.POISON,
                     (2 + poisoning) * 20,
@@ -58,7 +60,8 @@ public final class CombatEvents {
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) {
+
+        if (!(event.getSource().getDirectEntity() instanceof ServerPlayer player)) {
             return;
         }
 
