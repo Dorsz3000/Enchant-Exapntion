@@ -16,5 +16,31 @@
   "enchantment.enchantment_expansion.soft_collision": "Soft Collision",
   "enchantment.enchantment_expansion.booster": "Booster",
   "enchantment.enchantment_expansion.dodge": "Dodge",
-  "enchantment.enchantment_expansion.withering": "Withering"
+  "enchantment.enchantment_expansion.withering": "Withering",
+
+  "enchantment.enchantment_expansion.poisoning.desc": "Poisons the target for 3–5 seconds. Does not affect undead.",
+  "enchantment.enchantment_expansion.double_jump.desc": "Allows a second jump in midair.",
+  "enchantment.enchantment_expansion.rage.desc": "Increases damage dealt by 50% at low health.",
+  "enchantment.enchantment_expansion.evoker_shield.desc": "May summon Evoker Fangs after blocking an attack.",
+  "enchantment.enchantment_expansion.chorus_shield.desc": "May teleport the attacker after blocking an attack.",
+  "enchantment.enchantment_expansion.glowing.desc": "Makes the player emit light.",
+  "enchantment.enchantment_expansion.honey_leggings.desc": "Allows sliding down walls.",
+  "enchantment.enchantment_expansion.light_step.desc": "Allows safe walking on delicate objects.",
+  "enchantment.enchantment_expansion.satiating_mining.desc": "Restores hunger periodically while mining.",
+  "enchantment.enchantment_expansion.low_gravity.desc": "Reduces arrow falling.",
+  "enchantment.enchantment_expansion.homing.desc": "Arrows slightly home in on nearby targets.",
+  "enchantment.enchantment_expansion.protective_strike.desc": "Killing a mob grants Resistance II.",
+  "enchantment.enchantment_expansion.speed_strike.desc": "Killing a mob grants Speed II.",
+  "enchantment.enchantment_expansion.blood_repair.desc": "Damage received repairs selected equipment.",
+  "enchantment.enchantment_expansion.soft_collision.desc": "Reduces Elytra collision damage.",
+  "enchantment.enchantment_expansion.booster.desc": "Allows accelerating during Elytra flight.",
+  "enchantment.enchantment_expansion.dodge.desc": "Gives a 5% chance to dodge damage.",
+  "enchantment.enchantment_expansion.withering.desc": "May apply Withering to the target.",
+
+  "enchantment.enchantment_expansion.rarity.common": "◆ Common",
+  "enchantment.enchantment_expansion.rarity.rare": "✦ Rare",
+
+  "key.categories.enchantment_expansion": "Enchantment Expansion",
+  "key.enchantment_expansion.double_jump": "Double Jump",
+  "key.enchantment_expansion.booster": "Elytra Booster"
 }
