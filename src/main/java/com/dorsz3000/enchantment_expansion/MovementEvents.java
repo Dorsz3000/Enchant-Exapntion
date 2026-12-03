@@ -31,41 +31,51 @@ public final class MovementEvents {
         if (doubleJump <= 0) {
             data.putBoolean("ee_jump_request", false);
             data.putBoolean("ee_double_used", false);
+            data.putBoolean("ee_was_grounded", player.onGround());
             return;
         }
 
         long gameTime = player.level().getGameTime();
 
+        boolean wasGrounded = data.getBoolean("ee_was_grounded");
+
         if (player.onGround()) {
-            data.putLong("ee_last_jump", gameTime);
+            data.putBoolean("ee_was_grounded", true);
             data.putBoolean("ee_double_used", false);
             data.putBoolean("ee_jump_request", false);
             return;
         }
 
-        if (data.getBoolean("ee_jump_request")) {
+        if (wasGrounded && player.getDeltaMovement().y > 0.05) {
+            data.putLong("ee_last_jump", gameTime);
+        }
 
-            data.putBoolean("ee_jump_request", false);
+        data.putBoolean("ee_was_grounded", false);
 
-            long lastJump = data.getLong("ee_last_jump");
-            long elapsed = gameTime - lastJump;
+        if (!data.getBoolean("ee_jump_request")) {
+            return;
+        }
 
-            boolean withinTime = elapsed >= 0 && elapsed <= 40;
-            boolean alreadyUsed = data.getBoolean("ee_double_used");
+        data.putBoolean("ee_jump_request", false);
 
-            if (withinTime && !alreadyUsed) {
+        long lastJump = data.getLong("ee_last_jump");
+        long elapsed = gameTime - lastJump;
 
-                Vec3 motion = player.getDeltaMovement();
+        boolean withinTime = elapsed >= 0 && elapsed <= 40;
+        boolean alreadyUsed = data.getBoolean("ee_double_used");
 
-                player.setDeltaMovement(
-                        motion.x,
-                        0.52,
-                        motion.z
-                );
+        if (withinTime && !alreadyUsed) {
 
-                data.putBoolean("ee_double_used", true);
-                player.hurtMarked = true;
-            }
+            Vec3 motion = player.getDeltaMovement();
+
+            player.setDeltaMovement(
+                    motion.x,
+                    0.49,
+                    motion.z
+            );
+
+            data.putBoolean("ee_double_used", true);
+            player.hurtMarked = true;
         }
     }
 }
