@@ -2,7 +2,6 @@ package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -15,22 +14,24 @@ public final class PlayerTickEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
 
+        // GLOWING
         int glowing = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.HEAD),
                 EnchantmentKeys.GLOWING
         );
 
-        if (glowing > 0) {
-            player.getPersistentData().putBoolean("enchantment_expansion_glowing", true);
-        } else {
-            player.getPersistentData().remove("enchantment_expansion_glowing");
-        }
+        player.getPersistentData().putBoolean(
+                "enchantment_expansion_glowing",
+                glowing > 0
+        );
 
+        // RAGE
         int rage = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.CHEST),
@@ -38,6 +39,7 @@ public final class PlayerTickEvents {
         );
 
         if (rage > 0) {
+
             float threshold = switch (rage) {
                 case 1 -> 0.15F;
                 case 2 -> 0.20F;
