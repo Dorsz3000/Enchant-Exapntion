@@ -20,31 +20,44 @@ public final class MovementArmorEvents {
             return;
         }
 
+        var data = player.getPersistentData();
+
         int honey = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.LEGS),
                 EnchantmentKeys.HONEY_LEGGINGS
         );
 
-        if (honey > 0 && player.horizontalCollision && !player.onGround()) {
+        var leggings = player.getItemBySlot(EquipmentSlot.LEGS);
 
-            var stack = player.getItemBySlot(EquipmentSlot.LEGS);
+        if (honey > 0 && player.horizontalCollision
+                && !player.onGround() && player.getDeltaMovement().y < 0) {
 
-            if (player.getDeltaMovement().y < 0) {
-                player.setDeltaMovement(
-                        player.getDeltaMovement().x,
-                        Math.max(player.getDeltaMovement().y, -0.12),
-                        player.getDeltaMovement().z
+            double distance = data.getDouble("ee_honey_distance");
+            distance += -player.getDeltaMovement().y;
+
+            while (distance >= 3.0 && !leggings.isEmpty()
+                    && leggings.isDamageableItem()) {
+
+                leggings.hurtAndBreak(
+                        1,
+                        player,
+                        EquipmentSlot.LEGS
                 );
 
-                if (player.tickCount % 60 == 0 && stack.isDamageableItem()) {
-                    stack.hurtAndBreak(
-                            1,
-                            player,
-                            EquipmentSlot.LEGS
-                    );
-                }
+                distance -= 3.0;
             }
+
+            data.putDouble("ee_honey_distance", distance);
+
+            player.setDeltaMovement(
+                    player.getDeltaMovement().x,
+                    Math.max(player.getDeltaMovement().y, -0.12),
+                    player.getDeltaMovement().z
+            );
+
+        } else {
+            data.putDouble("ee_honey_distance", 0.0);
         }
 
         int lightStep = EnchantmentUtil.getLevel(
