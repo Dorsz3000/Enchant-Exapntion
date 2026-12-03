@@ -2,6 +2,7 @@ package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -22,6 +23,7 @@ public final class MovementArmorEvents {
 
         var data = player.getPersistentData();
 
+        // HONEY LEGGINGS
         int honey = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.LEGS),
@@ -30,13 +32,25 @@ public final class MovementArmorEvents {
 
         var leggings = player.getItemBySlot(EquipmentSlot.LEGS);
 
-        if (honey > 0 && player.horizontalCollision
-                && !player.onGround() && player.getDeltaMovement().y < 0) {
+        double currentY = player.getY();
+        double previousY = data.getDouble("ee_honey_last_y");
+        boolean hasPreviousY = data.contains("ee_honey_last_y");
+
+        boolean sliding = honey > 0
+                && player.horizontalCollision
+                && !player.onGround()
+                && player.getDeltaMovement().y < 0;
+
+        if (sliding) {
 
             double distance = data.getDouble("ee_honey_distance");
-            distance += -player.getDeltaMovement().y;
 
-            while (distance >= 3.0 && !leggings.isEmpty()
+            if (hasPreviousY) {
+                distance += Math.max(0.0, previousY - currentY);
+            }
+
+            while (distance >= 3.0
+                    && !leggings.isEmpty()
                     && leggings.isDamageableItem()) {
 
                 leggings.hurtAndBreak(
@@ -60,6 +74,9 @@ public final class MovementArmorEvents {
             data.putDouble("ee_honey_distance", 0.0);
         }
 
+        data.putDouble("ee_honey_last_y", currentY);
+
+        // LIGHT STEP
         int lightStep = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.FEET),
@@ -68,16 +85,25 @@ public final class MovementArmorEvents {
 
         if (lightStep > 0 && !player.isShiftKeyDown()) {
 
-            var block = player.level()
+            Block currentBlock = player.level()
+                    .getBlockState(player.blockPosition())
+                    .getBlock();
+
+            Block belowBlock = player.level()
                     .getBlockState(player.blockPosition().below())
                     .getBlock();
 
-            if (block == Blocks.COBWEB
-                    || block == Blocks.TRIPWIRE
-                    || block == Blocks.TURTLE_EGG) {
+            if (isDelicateBlock(currentBlock)
+                    || isDelicateBlock(belowBlock)) {
 
                 player.fallDistance = 0;
             }
         }
+    }
+
+    private static boolean isDelicateBlock(Block block) {
+        return block == Blocks.COBWEB
+                || block == Blocks.TRIPWIRE
+                || block == Blocks.TURTLE_EGG;
     }
 }
