@@ -10,6 +10,9 @@ description='''
 Enchantment Expansion adds new enchantments to Minecraft.
 '''
 
+[[mixins]]
+config="enchantment_expansion.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
