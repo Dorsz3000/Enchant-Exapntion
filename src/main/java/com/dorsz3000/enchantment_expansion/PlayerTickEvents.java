@@ -19,19 +19,6 @@ public final class PlayerTickEvents {
             return;
         }
 
-        // GLOWING
-        int glowing = EnchantmentUtil.getLevel(
-                player.registryAccess(),
-                player.getItemBySlot(EquipmentSlot.HEAD),
-                EnchantmentKeys.GLOWING
-        );
-
-        player.getPersistentData().putBoolean(
-                "enchantment_expansion_glowing",
-                glowing > 0
-        );
-
-        // RAGE
         int rage = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.CHEST),
