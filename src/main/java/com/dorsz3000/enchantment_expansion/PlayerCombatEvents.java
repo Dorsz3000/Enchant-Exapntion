@@ -1,6 +1,7 @@
 package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -13,6 +14,7 @@ public final class PlayerCombatEvents {
 
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -24,8 +26,9 @@ public final class PlayerCombatEvents {
         );
 
         if (dodge > 0
-                && !event.getSource().is(net.minecraft.world.damagesource.DamageTypeTags.BYPASSES_INVULNERABILITY)
+                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 && player.getRandom().nextFloat() < 0.05F) {
+
             event.setCanceled(true);
         }
 
@@ -36,6 +39,7 @@ public final class PlayerCombatEvents {
         );
 
         if (rage > 0) {
+
             float threshold = switch (rage) {
                 case 1 -> 0.15F;
                 case 2 -> 0.20F;
@@ -43,7 +47,10 @@ public final class PlayerCombatEvents {
             };
 
             if (player.getHealth() / player.getMaxHealth() < threshold) {
-                player.getPersistentData().putLong("enchantment_expansion_rage", player.level().getGameTime() + 100);
+                player.getPersistentData().putLong(
+                        "enchantment_expansion_rage",
+                        player.level().getGameTime() + 100
+                );
             }
         }
     }
