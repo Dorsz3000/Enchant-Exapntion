@@ -1,6 +1,7 @@
 package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,7 +22,7 @@ public final class PlayerCombatEvents {
 
         int dodge = EnchantmentUtil.getLevel(
                 player.registryAccess(),
-                player.getInventory().getArmor(1),
+                player.getItemBySlot(EquipmentSlot.LEGS),
                 EnchantmentKeys.DODGE
         );
 
@@ -30,28 +31,6 @@ public final class PlayerCombatEvents {
                 && player.getRandom().nextFloat() < 0.05F) {
 
             event.setCanceled(true);
-        }
-
-        int rage = EnchantmentUtil.getLevel(
-                player.registryAccess(),
-                player.getInventory().getArmor(2),
-                EnchantmentKeys.RAGE
-        );
-
-        if (rage > 0) {
-
-            float threshold = switch (rage) {
-                case 1 -> 0.15F;
-                case 2 -> 0.20F;
-                default -> 0.25F;
-            };
-
-            if (player.getHealth() / player.getMaxHealth() < threshold) {
-                player.getPersistentData().putLong(
-                        "enchantment_expansion_rage",
-                        player.level().getGameTime() + 100
-                );
-            }
         }
     }
 }
