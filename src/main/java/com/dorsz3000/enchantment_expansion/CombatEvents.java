@@ -7,7 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @EventBusSubscriber(modid = EnchantmentExpansion.MOD_ID)
 public final class CombatEvents {
@@ -16,7 +16,7 @@ public final class CombatEvents {
     }
 
     @SubscribeEvent
-    public static void onLivingHurt(LivingHurtEvent event) {
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -29,7 +29,8 @@ public final class CombatEvents {
                 EnchantmentKeys.POISONING
         );
 
-        if (poisoning > 0 && !target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) {
+        if (poisoning > 0
+                && !target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) {
             target.addEffect(new MobEffectInstance(
                     MobEffects.POISON,
                     (2 + poisoning) * 20,
@@ -43,7 +44,9 @@ public final class CombatEvents {
                 EnchantmentKeys.WITHERING
         );
 
-        if (withering > 0 && player.getRandom().nextFloat() < (withering == 1 ? 0.15F : 0.25F)) {
+        if (withering > 0
+                && player.getRandom().nextFloat()
+                < (withering == 1 ? 0.15F : 0.25F)) {
             target.addEffect(new MobEffectInstance(
                     MobEffects.WITHER,
                     80,
@@ -72,7 +75,7 @@ public final class CombatEvents {
 
         if (protective > 0) {
             player.addEffect(new MobEffectInstance(
-                    MobEffects.RESISTANCE,
+                    MobEffects.DAMAGE_RESISTANCE,
                     (2 + protective) * 20,
                     1
             ));
@@ -80,7 +83,7 @@ public final class CombatEvents {
 
         if (speed > 0) {
             player.addEffect(new MobEffectInstance(
-                    MobEffects.SPEED,
+                    MobEffects.MOVEMENT_SPEED,
                     (2 + speed) * 20,
                     1
             ));
