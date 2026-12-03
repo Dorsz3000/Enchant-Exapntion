@@ -2,7 +2,10 @@
   "description": {
     "translate": "enchantment.enchantment_expansion.homing"
   },
-  "supported_items": "#minecraft:enchantable/bow",
+  "supported_items": [
+    "minecraft:bow",
+    "minecraft:crossbow"
+  ],
   "weight": 2,
   "max_level": 2,
   "min_cost": {
