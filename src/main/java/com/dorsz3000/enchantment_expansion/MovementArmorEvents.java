@@ -15,6 +15,7 @@ public final class MovementArmorEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -26,6 +27,7 @@ public final class MovementArmorEvents {
         );
 
         if (honey > 0 && player.horizontalCollision && !player.onGround()) {
+
             var stack = player.getItemBySlot(EquipmentSlot.LEGS);
 
             if (player.getDeltaMovement().y < 0) {
@@ -36,7 +38,11 @@ public final class MovementArmorEvents {
                 );
 
                 if (player.tickCount % 60 == 0 && stack.isDamageableItem()) {
-                    stack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.LEGS);
+                    stack.hurtAndBreak(
+                            1,
+                            player,
+                            EquipmentSlot.LEGS
+                    );
                 }
             }
         }
@@ -48,9 +54,15 @@ public final class MovementArmorEvents {
         );
 
         if (lightStep > 0 && !player.isShiftKeyDown()) {
-            var block = player.level().getBlockState(player.blockPosition().below()).getBlock();
 
-            if (block == Blocks.COBWEB || block == Blocks.STRING || block == Blocks.TURTLE_EGG) {
+            var block = player.level()
+                    .getBlockState(player.blockPosition().below())
+                    .getBlock();
+
+            if (block == Blocks.COBWEB
+                    || block == Blocks.TRIPWIRE
+                    || block == Blocks.TURTLE_EGG) {
+
                 player.fallDistance = 0;
             }
         }
