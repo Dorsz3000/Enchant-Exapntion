@@ -16,5 +16,8 @@
   "enchantment.enchantment_expansion.soft_collision": "Łagodna Kolizja",
   "enchantment.enchantment_expansion.booster": "Dopalacz",
   "enchantment.enchantment_expansion.dodge": "Unik",
-  "enchantment.enchantment_expansion.withering": "Obumieranie"
+  "enchantment.enchantment_expansion.withering": "Obumieranie",
+  "key.enchantment_expansion.double_jump": "Podwójny skok",
+  "key.enchantment_expansion.booster": "Dopalacz Elytry",
+  "key.categories.movement": "Ruch"
 }
