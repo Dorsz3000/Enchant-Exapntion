@@ -3,6 +3,9 @@
     "translate": "enchantment.enchantment_expansion.protective_strike"
   },
   "supported_items": "#minecraft:enchantable/weapon",
+  "exclusive_set": [
+    "enchantment_expansion:speed_strike"
+  ],
   "weight": 10,
   "max_level": 3,
   "min_cost": {
