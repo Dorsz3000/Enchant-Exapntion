@@ -2,8 +2,6 @@ package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -23,7 +21,6 @@ public final class MovementArmorEvents {
 
         var data = player.getPersistentData();
 
-        // HONEY LEGGINGS
         int honey = EnchantmentUtil.getLevel(
                 player.registryAccess(),
                 player.getItemBySlot(EquipmentSlot.LEGS),
@@ -34,6 +31,7 @@ public final class MovementArmorEvents {
 
         double currentY = player.getY();
         double previousY = data.getDouble("ee_honey_last_y");
+
         boolean hasPreviousY = data.contains("ee_honey_last_y");
 
         boolean sliding = honey > 0
@@ -75,35 +73,5 @@ public final class MovementArmorEvents {
         }
 
         data.putDouble("ee_honey_last_y", currentY);
-
-        // LIGHT STEP
-        int lightStep = EnchantmentUtil.getLevel(
-                player.registryAccess(),
-                player.getItemBySlot(EquipmentSlot.FEET),
-                EnchantmentKeys.LIGHT_STEP
-        );
-
-        if (lightStep > 0 && !player.isShiftKeyDown()) {
-
-            Block currentBlock = player.level()
-                    .getBlockState(player.blockPosition())
-                    .getBlock();
-
-            Block belowBlock = player.level()
-                    .getBlockState(player.blockPosition().below())
-                    .getBlock();
-
-            if (isDelicateBlock(currentBlock)
-                    || isDelicateBlock(belowBlock)) {
-
-                player.fallDistance = 0;
-            }
-        }
-    }
-
-    private static boolean isDelicateBlock(Block block) {
-        return block == Blocks.COBWEB
-                || block == Blocks.TRIPWIRE
-                || block == Blocks.TURTLE_EGG;
     }
 }
