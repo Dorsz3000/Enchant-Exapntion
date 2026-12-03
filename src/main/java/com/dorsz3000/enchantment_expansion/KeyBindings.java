@@ -26,7 +26,7 @@ public final class KeyBindings {
         DOUBLE_JUMP = new KeyMapping(
                 "key.enchantment_expansion.double_jump",
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_V,
+                GLFW.GLFW_KEY_SPACE,
                 "key.categories.enchantment_expansion"
         );
 
