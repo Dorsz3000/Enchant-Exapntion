@@ -26,6 +26,10 @@ public record AbilityPayload(int ability) implements CustomPacketPayload {
                     AbilityPayload::new
             );
 
+    public boolean isKnownAbility() {
+        return ability == DOUBLE_JUMP || ability == BOOSTER;
+    }
+
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
