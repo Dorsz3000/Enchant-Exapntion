@@ -2,7 +2,15 @@
   "description": {
     "translate": "enchantment.enchantment_expansion.glowing"
   },
-  "supported_items": "#minecraft:enchantable/head_armor",
+  "supported_items": [
+    "minecraft:helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet"
+  ],
   "weight": 10,
   "max_level": 1,
   "min_cost": {
