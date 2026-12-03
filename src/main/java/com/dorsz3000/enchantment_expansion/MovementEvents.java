@@ -36,7 +36,6 @@ public final class MovementEvents {
         }
 
         long gameTime = player.level().getGameTime();
-
         boolean wasGrounded = data.getBoolean("ee_was_grounded");
 
         if (player.onGround()) {
@@ -48,6 +47,9 @@ public final class MovementEvents {
 
         if (wasGrounded && player.getDeltaMovement().y > 0.05) {
             data.putLong("ee_last_jump", gameTime);
+            data.putBoolean("ee_was_grounded", false);
+            data.putBoolean("ee_jump_request", false);
+            return;
         }
 
         data.putBoolean("ee_was_grounded", false);
