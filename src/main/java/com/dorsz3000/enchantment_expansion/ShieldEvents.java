@@ -7,7 +7,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 
 @EventBusSubscriber(modid = EnchantmentExpansion.MOD_ID)
 public final class ShieldEvents {
@@ -16,16 +16,16 @@ public final class ShieldEvents {
     }
 
     @SubscribeEvent
-    public static void onBlockedDamage(LivingDamageEvent.Pre event) {
+    public static void onBlockedDamage(LivingShieldBlockEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
 
-        if (!player.isBlocking()) {
+        if (!event.getOriginalBlock() || !event.getBlocked()) {
             return;
         }
 
-        if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) {
+        if (!(event.getDamageSource().getEntity() instanceof LivingEntity attacker)) {
             return;
         }
 
@@ -47,24 +47,20 @@ public final class ShieldEvents {
                 EnchantmentKeys.CHORUS_SHIELD
         );
 
-        if (evoker > 0) {
-            float chance = evoker * 0.15F;
+        if (evoker > 0 && player.getRandom().nextFloat() < evoker * 0.15F) {
+            Vec3 position = attacker.position();
 
-            if (player.getRandom().nextFloat() < chance) {
-                Vec3 position = attacker.position();
+            EvokerFangs fangs = new EvokerFangs(
+                    player.level(),
+                    position.x,
+                    position.y,
+                    position.z,
+                    attacker.getYRot(),
+                    0,
+                    player
+            );
 
-                EvokerFangs fangs = new EvokerFangs(
-                        player.level(),
-                        position.x,
-                        position.y,
-                        position.z,
-                        attacker.getYRot(),
-                        0,
-                        player
-                );
-
-                player.level().addFreshEntity(fangs);
-            }
+            player.level().addFreshEntity(fangs);
         }
 
         if (chorus > 0 && player.getRandom().nextFloat() < chorus * 0.05F) {
