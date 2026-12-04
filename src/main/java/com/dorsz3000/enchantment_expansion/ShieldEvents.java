@@ -3,6 +3,7 @@ package com.dorsz3000.enchantment_expansion;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.EvokerFangs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,20 +25,14 @@ public final class ShieldEvents {
             return;
         }
 
-        if (!event.getBlocked()) {
+        if (!event.getOriginalBlock() || !event.getBlocked()) {
             return;
         }
 
-        Entity source = event.getDamageSource().getEntity();
+        LivingEntity attacker = getAttacker(event.getDamageSource());
 
-        if (!(source instanceof LivingEntity attacker)) {
-            source = event.getDamageSource().getDirectEntity();
-
-            if (!(source instanceof LivingEntity)) {
-                return;
-            }
-
-            attacker = (LivingEntity) source;
+        if (attacker == null) {
+            return;
         }
 
         ItemStack shield = getShield(player);
@@ -86,6 +81,30 @@ public final class ShieldEvents {
                     true
             );
         }
+    }
+
+    private static LivingEntity getAttacker(
+            net.minecraft.world.damagesource.DamageSource source
+    ) {
+
+        Entity attacker = source.getEntity();
+
+        if (attacker instanceof LivingEntity living) {
+            return living;
+        }
+
+        Entity direct = source.getDirectEntity();
+
+        if (direct instanceof Projectile projectile
+                && projectile.getOwner() instanceof LivingEntity owner) {
+            return owner;
+        }
+
+        if (direct instanceof LivingEntity living) {
+            return living;
+        }
+
+        return null;
     }
 
     private static ItemStack getShield(ServerPlayer player) {
