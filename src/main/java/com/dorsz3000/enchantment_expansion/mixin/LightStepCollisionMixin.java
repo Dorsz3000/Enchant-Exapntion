@@ -38,7 +38,7 @@ public abstract class LightStepCollisionMixin {
             Shapes.box(0.0, 0.9375, 0.0, 1.0, 1.0, 1.0);
 
     @Inject(
-            method = "getCollisionShape",
+            method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
             at = @At("RETURN"),
             cancellable = true
     )
