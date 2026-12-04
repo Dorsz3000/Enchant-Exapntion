@@ -7,7 +7,8 @@
     "LightStepCollisionMixin",
     "TurtleEggLightStepMixin",
     "CobwebLightStepMixin",
-    "LightStepFallDamageMixin"
+    "LightStepFallDamageMixin",
+    "ArrowGravityMixin"
   ],
   "client": [],
   "injectors": {
