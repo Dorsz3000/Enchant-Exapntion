@@ -1,8 +1,10 @@
 package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.EvokerFangs;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,21 +19,30 @@ public final class ShieldEvents {
 
     @SubscribeEvent
     public static void onBlockedDamage(LivingShieldBlockEvent event) {
+
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
 
-        if (!event.getOriginalBlock() || !event.getBlocked()) {
+        if (!event.getBlocked()) {
             return;
         }
 
-        if (!(event.getDamageSource().getEntity() instanceof LivingEntity attacker)) {
-            return;
+        Entity source = event.getDamageSource().getEntity();
+
+        if (!(source instanceof LivingEntity attacker)) {
+            source = event.getDamageSource().getDirectEntity();
+
+            if (!(source instanceof LivingEntity)) {
+                return;
+            }
+
+            attacker = (LivingEntity) source;
         }
 
-        var shield = player.getUseItem();
+        ItemStack shield = getShield(player);
 
-        if (shield.isEmpty() || !shield.is(Items.SHIELD)) {
+        if (shield.isEmpty()) {
             return;
         }
 
@@ -47,7 +58,9 @@ public final class ShieldEvents {
                 EnchantmentKeys.CHORUS_SHIELD
         );
 
-        if (evoker > 0 && player.getRandom().nextFloat() < evoker * 0.15F) {
+        if (evoker > 0
+                && player.getRandom().nextFloat() < evoker * 0.15F) {
+
             Vec3 position = attacker.position();
 
             EvokerFangs fangs = new EvokerFangs(
@@ -63,7 +76,9 @@ public final class ShieldEvents {
             player.level().addFreshEntity(fangs);
         }
 
-        if (chorus > 0 && player.getRandom().nextFloat() < chorus * 0.05F) {
+        if (chorus > 0
+                && player.getRandom().nextFloat() < chorus * 0.05F) {
+
             attacker.randomTeleport(
                     attacker.getX() + (player.getRandom().nextDouble() - 0.5) * 16,
                     attacker.getY(),
@@ -71,5 +86,28 @@ public final class ShieldEvents {
                     true
             );
         }
+    }
+
+    private static ItemStack getShield(ServerPlayer player) {
+
+        ItemStack active = player.getUseItem();
+
+        if (!active.isEmpty() && active.is(Items.SHIELD)) {
+            return active;
+        }
+
+        ItemStack offhand = player.getOffhandItem();
+
+        if (offhand.is(Items.SHIELD)) {
+            return offhand;
+        }
+
+        ItemStack mainhand = player.getMainHandItem();
+
+        if (mainhand.is(Items.SHIELD)) {
+            return mainhand;
+        }
+
+        return ItemStack.EMPTY;
     }
 }
