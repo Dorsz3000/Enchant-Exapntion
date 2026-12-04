@@ -46,9 +46,15 @@ public final class CombatEvents {
                 EnchantmentKeys.WITHERING
         );
 
+        float chance = switch (withering) {
+            case 1 -> 0.35F;
+            case 2 -> 0.35F;
+            case 3 -> 0.50F;
+            default -> 0.0F;
+        };
+
         if (withering > 0
-                && player.getRandom().nextFloat()
-                < (withering == 1 ? 0.15F : 0.25F)) {
+                && player.getRandom().nextFloat() < chance) {
 
             target.addEffect(new MobEffectInstance(
                     ModEffects.OBUMIERANIE,
