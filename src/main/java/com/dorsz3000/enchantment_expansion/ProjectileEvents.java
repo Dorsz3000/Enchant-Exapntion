@@ -3,6 +3,7 @@ package com.dorsz3000.enchantment_expansion;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -46,39 +47,18 @@ public final class ProjectileEvents {
     public static void onArrowTick(EntityTickEvent.Post event) {
 
         if (!(event.getEntity() instanceof AbstractArrow arrow)
-                || arrow.level().isClientSide()) {
+                || arrow.level().isClientSide()
+                || arrow.tickCount % 2 != 0) {
             return;
-        }
-
-        Vec3 motion = arrow.getDeltaMovement();
-
-        int lowGravity = arrow.getPersistentData().getInt("ee_low_gravity");
-
-        if (lowGravity > 0
-                && !arrow.isNoGravity()
-                && motion.lengthSqr() > 1.0E-6) {
-
-            double reduction = switch (lowGravity) {
-                case 1 -> 0.25;
-                case 2 -> 0.50;
-                default -> 0.75;
-            };
-
-            arrow.setDeltaMovement(
-                    motion.x,
-                    motion.y + 0.05 * reduction,
-                    motion.z
-            );
         }
 
         int homing = arrow.getPersistentData().getInt("ee_homing");
 
-        if (homing <= 0 || arrow.tickCount % 2 != 0) {
+        if (homing <= 0) {
             return;
         }
 
-        motion = arrow.getDeltaMovement();
-
+        Vec3 motion = arrow.getDeltaMovement();
         double speed = motion.length();
 
         if (speed < 0.01) {
