@@ -60,8 +60,7 @@ public final class MovementEvents {
 
         data.putBoolean("ee_jump_request", false);
 
-        long lastJump = data.getLong("ee_last_jump");
-        long elapsed = gameTime - lastJump;
+        long elapsed = gameTime - data.getLong("ee_last_jump");
 
         boolean withinTime = elapsed >= 0 && elapsed <= 40;
         boolean alreadyUsed = data.getBoolean("ee_double_used");
@@ -72,7 +71,7 @@ public final class MovementEvents {
 
             player.setDeltaMovement(
                     motion.x,
-                    0.49,
+                    Math.max(motion.y, 0.49),
                     motion.z
             );
 
