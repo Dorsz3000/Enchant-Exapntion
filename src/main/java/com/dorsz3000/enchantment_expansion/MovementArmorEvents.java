@@ -2,6 +2,7 @@ package com.dorsz3000.enchantment_expansion;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -34,12 +35,24 @@ public final class MovementArmorEvents {
 
         boolean hasPreviousY = data.contains("ee_honey_last_y");
 
+        boolean touchingWall = player.horizontalCollision || isNearWall(player);
+
         boolean sliding = honey > 0
-                && player.horizontalCollision
+                && touchingWall
                 && !player.onGround()
-                && player.getDeltaMovement().y < 0;
+                && !player.isFallFlying();
 
         if (sliding) {
+
+            var motion = player.getDeltaMovement();
+
+            if (motion.y <= 0.0) {
+                player.setDeltaMovement(
+                        motion.x,
+                        Math.max(motion.y, -0.12),
+                        motion.z
+                );
+            }
 
             double distance = data.getDouble("ee_honey_distance");
 
@@ -62,16 +75,30 @@ public final class MovementArmorEvents {
 
             data.putDouble("ee_honey_distance", distance);
 
-            player.setDeltaMovement(
-                    player.getDeltaMovement().x,
-                    Math.max(player.getDeltaMovement().y, -0.12),
-                    player.getDeltaMovement().z
-            );
-
         } else {
             data.putDouble("ee_honey_distance", 0.0);
         }
 
         data.putDouble("ee_honey_last_y", currentY);
+    }
+
+    private static boolean isNearWall(ServerPlayer player) {
+
+        AABB box = player.getBoundingBox();
+        double distance = 0.04;
+
+        return !player.level().noCollision(
+                player,
+                box.move(distance, 0, 0)
+        ) || !player.level().noCollision(
+                player,
+                box.move(-distance, 0, 0)
+        ) || !player.level().noCollision(
+                player,
+                box.move(0, 0, distance)
+        ) || !player.level().noCollision(
+                player,
+                box.move(0, 0, -distance)
+        );
     }
 }
